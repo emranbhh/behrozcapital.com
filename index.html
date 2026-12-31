@@ -4,45 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behroz Capital</title>
-<meta name="description" content="Behroz Capital is a private holding company. We build, scale, acquire and sell software companies.">
-<link rel="canonical" href="https://behrozcapital.com/">
+<meta name="description" content="Behroz Capital is a tech company building, iterating and scaling AI-first software companies.">
+<link rel="canonical" href="https://www.behrozcapital.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Behroz Capital">
-<meta property="og:description" content="We build, scale, acquire and sell software companies.">
-<meta property="og:url" content="https://behrozcapital.com/">
-<meta name="theme-color" content="#050507">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:description" content="Building, iterating and scaling software companies.">
+<meta property="og:url" content="https://www.behrozcapital.com/">
+<meta property="og:image" content="https://www.behrozcapital.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
-<script type="module" src="/scene.js"></script>
+<style>
+@font-face{font-family:Geist;src:url(/fonts/geist.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{background:#05070d;scroll-behavior:smooth}
+body{font:400 18px/1.5 Geist,Helvetica,sans-serif;color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;--g:max(5vw,20px)}
+canvas{position:fixed;inset:0;width:100%;height:100lvh;display:block}
+.nogl canvas{display:none}.nogl body{background:linear-gradient(#05070d,#1c2a4a 40%,#e08a5a 70%,#9cc3e6) fixed}
+a{color:inherit}a:focus-visible{outline:2px solid;outline-offset:6px;border-radius:2px}
+header{position:fixed;z-index:2;inset:0 0 auto;padding:26px var(--g);display:flex;justify-content:space-between;align-items:center}
+header a{text-decoration:none;font-weight:500;padding:8px 0}
+.brand{display:flex;gap:11px;align-items:center;font-size:19px;letter-spacing:-.02em}.brand svg{width:25px;height:25px;fill:currentColor}
+main{position:relative;z-index:1}
+section{min-height:100svh;padding:110px var(--g) 8svh;display:flex;flex-direction:column;justify-content:flex-end}
+.act{min-height:150svh;justify-content:center}.act.r{align-items:flex-end}
+.act div{width:min(100%,430px)}
+h1{font-weight:400;font-size:clamp(40px,5.9vw,98px);line-height:1;letter-spacing:-.05em;max-width:10.5em;text-wrap:balance}
+.hero p{margin-top:26px;font-size:clamp(17px,1.4vw,21px);max-width:27em;text-shadow:0 0 18px #1a0d04b0}
+h2{font-weight:400;font-size:clamp(64px,10.5vw,176px);line-height:.92;letter-spacing:-.065em;margin-left:-.05em}
+.act p{text-shadow:0 0 18px #04101c90;margin-top:20px;font-size:clamp(18px,1.5vw,23px);line-height:1.4}
+.end{min-height:125svh}
+.end h2{font-size:clamp(40px,5.9vw,98px);letter-spacing:-.05em;margin-bottom:.5em}
+ul{list-style:none;padding:0}
+li{border-top:1px solid;padding:24px 0;display:flex;justify-content:space-between;gap:20px;align-items:baseline;font-size:clamp(24px,2.9vw,46px);letter-spacing:-.035em;line-height:1.1}
+li:last-child{border-bottom:1px solid}li a{text-decoration:none}li a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+li span{font-size:clamp(15px,1.3vw,19px);letter-spacing:0;text-align:right}
+footer{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
+@media(max-width:700px){.act{justify-content:flex-end;padding-bottom:16svh;min-height:140svh}.act.r{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="c" aria-hidden="true"></canvas>
 <header>
-  <a class="name" href="#top">Behroz Capital</a>
-  <nav aria-label="Sections"><a href="#build">Build</a><a href="#scale">Scale</a><a href="#acquire">Acquire</a><a href="#sell">Sell</a><a href="#companies">Companies</a></nav>
+  <a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 4h29a20.5 20.5 0 0 1 0 41H18zM18 51h34a22.500 22.500 0 0 1 0 45H18z"/></svg>Behroz Capital</a>
+  <a href="#companies">Companies</a>
 </header>
 <main>
-  <section class="hero" id="top">
-    <h1>We build, scale, acquire and sell software companies.</h1>
-    <p>Behroz Capital is a private holding company focused on software.</p>
+  <section class="hero" id="top"><h1>Building, iterating and scaling software companies.</h1><p>Behroz Capital is a tech company. It builds AI-first companies for the future.</p></section>
+  <section class="act"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div></section>
+  <section class="act r"><div><h2>Iterate</h2><p>Release, learn from what people do, and release again.</p></div></section>
+  <section class="act"><div><h2>Scale</h2><p>Put product, distribution and capital behind what works.</p></div></section>
+  <section class="act r"><div><h2>Sell</h2><p>Pass a company on when a new owner can take it further.</p></div></section>
+  <section class="end" id="companies"><h2>Companies</h2>
+    <ul><li><a href="https://studley.ai">Studley AI Inc.</a><span>AI study tool</span></li><li>Stealth<span>In development</span></li></ul>
+    <footer><span>© 2026 Behroz Capital Inc.</span><a href="mailto:emran@behrozcapital.com">emran@behrozcapital.com</a></footer>
   </section>
-  <section class="act" id="build"><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></section>
-  <section class="act" id="scale"><h2>Scale</h2><p>We grow them through better product, wider distribution and strong teams.</p></section>
-  <section class="act" id="acquire"><h2>Acquire</h2><p>We buy software businesses that we understand and can help improve.</p></section>
-  <section class="act" id="sell"><h2>Sell</h2><p>We sell when a new owner is the right next step for the company.</p></section>
-  <section class="list" id="companies">
-    <div>
-      <h2>Companies</h2>
-      <ul>
-        <li><a href="https://studley.ai">Studley AI Inc</a><span>AI study tool</span></li>
-        <li>Stealth<span>Not yet announced</span></li>
-        <li>Stealth<span>Not yet announced</span></li>
-      </ul>
-    </div>
-  </section>
-  <section class="end" id="end"><footer>© 2026 Behroz Capital Inc.</footer></section>
 </main>
+<script type="module" src="/scene.js"></script>
 </body>
 </html>

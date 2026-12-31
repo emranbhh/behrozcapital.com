@@ -1,7 +1,7 @@
 # behrozcapital.com
 
-Website for Behroz Capital. Plain HTML, CSS and one three.js scene (`scene.js`). No build step.
-Third-party files are in `vendor/` (three.js 0.160.0, MIT) and `fonts/` (Geist, OFL).
+Website for Behroz Capital. Plain HTML and CSS, with one WebGL scene (`scene.js`, using the small helper in `gl.js`). No build step and no libraries.
+The font in `fonts/` is Geist (OFL).
 
 Hosted on GitHub Pages. Every push to `main` goes live.
 
