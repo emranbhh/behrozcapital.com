@@ -91,6 +91,8 @@ const L=tex(320,160);let A,Y;const P=pointer();let cur=null,idx=0;
 loop(G,(w,h)=>{A?.free();Y?.free();A=tex(w,h);Y=tex(w>>1,h>>1)},(t,dt)=>{
   const[i,k]=pose();const a=still?1:1-Math.exp(-3.6*dt);cur=cur?cur.map((v,j)=>mix(v,k[j],a)):k.slice();idx=mix(idx,i,a);P.step(dt,2.5);
   let[az,hh,R,ly,el,sa,shift,lift,turn,fov]=cur;const w=A.w,h=A.h,tall=w<h;
+  // In squarer windows, step back and push the mark further from the text.
+  if(!tall){const k=clamp((1.6-w/h)/.6);R*=1+.32*k;shift*=1+.42*k}
   if(tall){shift*=.0;R*=1.22;ly-=R*.13}
   az+=(P.sx-.5)*.13;hh=Math.max(.55,hh+(P.sy-.5)*1.1+(still?0:Math.sin(t*.5)*.05));
   const ro=[Math.sin(az)*R,hh,Math.cos(az)*R],ta=[-.6,ly,0],E=el*Math.PI/180,S=(sa)*Math.PI/180+az*(sa<40?1-sa/40:0);

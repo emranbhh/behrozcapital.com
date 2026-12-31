@@ -29,7 +29,7 @@ header a{text-decoration:none;font-weight:500;padding:8px 0}
 main{position:relative;z-index:1}
 section{min-height:100svh;padding:110px var(--g) 8svh;display:flex;flex-direction:column;justify-content:flex-end}
 .act{min-height:150svh;justify-content:center}.act.r{align-items:flex-end}
-.act div{width:min(100%,430px)}
+.act div{width:min(100%,430px,35vw)}
 h1{font-weight:400;font-size:clamp(40px,5.9vw,98px);line-height:1;letter-spacing:-.05em;max-width:10.5em;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The first word of the headline rotates, letter by letter. Each word holds for 2.4 seconds. */
@@ -40,7 +40,7 @@ h1{font-weight:400;font-size:clamp(40px,5.9vw,98px);line-height:1;letter-spacing
 .hero p span{white-space:nowrap}
 .hero p{text-wrap:balance;margin-top:26px;font-size:clamp(17px,1.4vw,21px);max-width:27em;text-shadow:0 0 18px #1a0d04b0}
 h2{font-weight:400;font-size:clamp(64px,10.5vw,176px);line-height:.92;letter-spacing:-.065em;margin-left:-.05em}
-.act p{text-shadow:0 0 18px #04101c90;margin-top:20px;font-size:clamp(18px,1.5vw,23px);line-height:1.4}
+.act p{text-wrap:pretty;text-shadow:0 0 18px #04101c90;margin-top:20px;font-size:clamp(18px,1.5vw,23px);line-height:1.4}
 .end{min-height:125svh}
 .end h2{font-size:clamp(40px,5.9vw,98px);letter-spacing:-.05em;margin-bottom:.5em}
 ul{list-style:none;padding:0}
@@ -48,7 +48,7 @@ li{border-top:1px solid;padding:24px 0;display:flex;justify-content:space-betwee
 li:last-child{border-bottom:1px solid}li a{text-decoration:none}li a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
 li span{font-size:clamp(15px,1.3vw,19px);letter-spacing:0;text-align:right}
 footer{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
-@media(max-width:700px){.act{justify-content:flex-end;padding-bottom:16svh;min-height:140svh}.act.r{align-items:flex-start}}
+@media(max-width:700px),(max-aspect-ratio:1/1){.act div{width:min(100%,430px)}.act{justify-content:flex-end;padding-bottom:16svh;min-height:140svh}.act.r{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.rot i{animation:none}.rot>span+span{visibility:hidden}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -62,7 +62,7 @@ footer{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-
   <section class="hero" id="top"><h1><span class="sr">Building, iterating and scaling software companies of the future.</span><span aria-hidden="true"><span class="rot"><span style="--w:0"><i style="--l:0">B</i><i style="--l:1">u</i><i style="--l:2">i</i><i style="--l:3">l</i><i style="--l:4">d</i><i style="--l:5">i</i><i style="--l:6">n</i><i style="--l:7">g</i></span><span style="--w:1"><i style="--l:0">I</i><i style="--l:1">t</i><i style="--l:2">e</i><i style="--l:3">r</i><i style="--l:4">a</i><i style="--l:5">t</i><i style="--l:6">i</i><i style="--l:7">n</i><i style="--l:8">g</i></span><span style="--w:2"><i style="--l:0">S</i><i style="--l:1">c</i><i style="--l:2">a</i><i style="--l:3">l</i><i style="--l:4">i</i><i style="--l:5">n</i><i style="--l:6">g</i></span></span>software companies<br>of the future.</span></h1><p>Behroz Capital is a distribution and <span>AI-first</span> tech company.</p></section>
   <section class="act"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div></section>
   <section class="act r"><div><h2>Iterate</h2><p>We release, learn from what people do, and release again.</p></div></section>
-  <section class="act"><div><h2>Scale</h2><p>We grow them through better product, wider distribution and strong teams.</p></div></section>
+  <section class="act"><div><h2>Scale</h2><p>We grow them through better product, wider distribution, and strong teams and systems.</p></div></section>
   <section class="act r"><div><h2>Sell</h2><p>We sell when a new owner is the right next step for the company.</p></div></section>
   <section class="end" id="companies"><h2>Companies</h2>
     <ul><li><a href="https://studley.ai">Studley AI Inc.</a><span>AI study tool</span></li><li>Stealth<span>In development</span></li></ul>
