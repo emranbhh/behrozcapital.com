@@ -1,4 +1,4 @@
-import {boot,loop,pointer,mix,smooth,clamp,still} from './gl.js';
+import {boot,loop,pointer,mix,smooth,clamp,still} from './gl.js?v=2';
 const G=boot(document.getElementById('c'));
 const secs=[...document.querySelectorAll('section')];
 // One row per section: camera angle, height, distance, look height, sun height (deg), sun angle (deg from behind the mark),
