@@ -11,7 +11,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const rand = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-const BLUE = [.012, .07, 1], WHITE = [.86, .87, .9], BLACK = [.13, .13, .15], STEEL = [.36, .37, .42];
+const BLUE = [.012, .07, 1], WHITE = [.86, .87, .9], BLACK = [.13, .13, .15], HIDDEN = [.05, .05, .06], STEEL = [.36, .37, .42];
 const seed = Float32Array.from({ length: N }, (_, i) => rand(i + 1));
 const grid = i => [i % S - 5.5, Math.floor(i / S) % S - 5.5, Math.floor(i / S / S) - 5.5];
 const shell = (x, y, z) => Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) > 5;
@@ -62,6 +62,11 @@ const shapes = [
     const [x, y, z] = grid(i), go = x > 0 && y > 0 && z > 0, d = go ? ease(clamp(l * 1.7 - .2)) * 7.5 : 0, e = go ? ease(clamp(l * 1.7 - .75)) * 4 : 0;
     set(o, x + e, y + d, z - e, .94, .94, .94, go ? WHITE : (x > -1 && y > -1 && z > -1 ? BLUE : STEEL));
   },
+  (i, l, t, o) => { // the companies: one lit, two in the dark
+    const c = Math.floor(i / 576), j = i % 576, lit = c === 0;
+    const open = 1 + (lit ? .06 + Math.sin(t * .9) * .03 : 0);
+    set(o, (j % 8 - 3.5) * open + (c - 1) * 12.5, (Math.floor(j / 8) % 8 - 3.5) * open + Math.sin(t * .7 + c * 2) * .5, (Math.floor(j / 64) - 4) * open - (c - 1) * 3, .94, .94, .94, lit ? BLUE : HIDDEN);
+  },
   (i, l, t, o) => { // wordmark
     const c = word[i % word.length], k = Math.floor(i / word.length), n = 16;
     if (k >= n) return set(o, c[0], c[1], 0, .001, .001, .001, WHITE);
@@ -78,10 +83,11 @@ const views = [
   { bg: '#0a2bff', az: .42, el: .42, d: 90, wide: [.17, .1], tall: [0, .02] },
   { bg: '#e8e8ec', az: -.5, el: .36, d: 58, wide: [.16, .06], tall: [0, .02] },
   { bg: '#050507', az: .78, el: .42, d: 62, wide: [.17, -.06], tall: [0, -.03] },
+  { bg: '#050507', az: .5, el: .38, d: 84, wide: [.2, .2], tall: [0, .2] },
   { bg: '#0a2bff', az: 0, el: .0, d: 62, wide: [0, 0], tall: [0, 0] },
 ].map(v => ({ ...v, c: new THREE.Color(v.bg) }));
 
-const PUSH = [1, .45, .3, .35, .4, .3];
+const PUSH = [1, .45, .3, .35, .4, .5, .3];
 
 function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -140,7 +146,7 @@ function start() {
   addEventListener('resize', size); size();
   document.fonts?.ready.then(size);
 
-  // s: 0..5, whole numbers while a shape holds. l: progress per section.
+  // s: 0..6, whole numbers while a shape holds. l: progress per section.
   function place(y) {
     const last = spots.length - 1; let s = last;
     for (let k = 0; k < last; k++) if (y < spots[k + 1][0]) { s = k + clamp((y - spots[k][1]) / (spots[k + 1][0] - spots[k][1])); break; }
@@ -174,7 +180,7 @@ function start() {
     ray.setFromCamera(tip.set(px * 2, -py * 2), camera);
     const ro = ray.ray.origin, rd = ray.ray.direction;
 
-    const s = place(y), a = Math.min(Math.floor(s), 4), f = s - a, b = a + 1;
+    const s = place(y), a = Math.min(Math.floor(s), 5), f = s - a, b = a + 1;
     const la = local(a, y), lb = local(b, y);
     // strongest on the opening cube, a nudge elsewhere
     const push = mix(PUSH[a], PUSH[b], f), far = camera.position.length();
@@ -210,11 +216,11 @@ function start() {
     mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true;
 
     const e = ease(f), va = views[a], vb = views[b], v = k => mix(va[k], vb[k], e);
-    const spin = (1 - clamp(s - 4)) * (Math.sin(T * .16) * .16 + (la - .5) * .3 * (1 - e) + (lb - .5) * .3 * e);
+    const spin = (1 - clamp(s - 5)) * (Math.sin(T * .16) * .16 + (la - .5) * .3 * (1 - e) + (lb - .5) * .3 * e);
     const az = v('az') + spin + mouse.x * .28, el = v('el') + mouse.y * .16;
     // pull back on tall screens so the shape always fits
     const ar = W / H, wordFit = Math.max(1, 1.28 / ar), fit = Math.max(1, .82 / ar);
-    const d = v('d') * mix(fit, wordFit * 1.05, clamp(s - 4)) * mix(1.25, 1, ease(intro));
+    const d = v('d') * mix(fit, wordFit * 1.05, clamp(s - 5)) * mix(1.25, 1, ease(intro));
     camera.position.set(Math.sin(az) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
     camera.lookAt(0, 0, 0);
     const ka = ar > 1 ? va.wide : va.tall, kb = ar > 1 ? vb.wide : vb.tall;
