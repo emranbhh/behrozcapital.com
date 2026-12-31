@@ -1,0 +1,41 @@
+:root { --ink: #0b0b0b; --muted: #595959; --accent: #0a3cff; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  background: #fff; color: var(--ink);
+  font: 17px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; }
+.wrap { padding-inline: clamp(20px, 4vw, 64px); }
+header { padding-block: 28px; }
+.name { color: inherit; text-decoration: none; font-weight: 700; font-size: 19px; }
+.name:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hero { flex: 1; padding-block: clamp(56px, 10vh, 130px); }
+h1 {
+  max-width: 17ch; font-size: clamp(38px, 6.2vw, 92px); line-height: 1.03;
+  letter-spacing: -.03em; font-weight: 600; font-stretch: 105%; text-wrap: balance;
+}
+.hero p { margin-top: 28px; font-size: clamp(18px, 1.5vw, 22px); color: var(--muted); }
+.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--ink); }
+article { padding: clamp(24px, 2.6vw, 40px) clamp(20px, 2.4vw, 40px); }
+article + article { border-left: 1px solid var(--ink); }
+article:first-child { padding-left: clamp(20px, 4vw, 64px); }
+svg { display: block; width: 96px; margin: -16px 0 20px -16px; }
+.o { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.a { fill: var(--accent); }
+h2 { font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
+article p { color: var(--muted); max-width: 32ch; }
+footer { padding-block: 24px; font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) {
+  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  article:nth-child(3) { border-left: 0; padding-left: clamp(20px, 4vw, 64px); }
+  article:nth-child(n+3) { border-top: 1px solid var(--ink); }
+}
+@media (max-width: 560px) {
+  .work { grid-template-columns: 1fr; }
+  article { display: grid; grid-template-columns: 72px 1fr; column-gap: 20px; }
+  article + article { border-left: 0; border-top: 1px solid var(--ink); }
+  svg { width: 84px; margin: -8px 0 0 -14px; grid-row: 1 / 3; }
+}
