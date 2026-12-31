@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Behroz Capital</title>
-<meta name="description" content="Behroz Capital is a distribution and AI-first tech company building, iterating and scaling software companies.">
+<meta name="description" content="Behroz Capital is a distribution and AI-first tech company building, iterating and scaling software companies of the future.">
 <link rel="canonical" href="https://www.behrozcapital.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Behroz Capital">
-<meta property="og:description" content="Building, iterating and scaling software companies.">
+<meta property="og:description" content="Building, iterating and scaling software companies of the future.">
 <meta property="og:url" content="https://www.behrozcapital.com/">
 <meta property="og:image" content="https://www.behrozcapital.com/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,6 +31,12 @@ section{min-height:100svh;padding:110px var(--g) 8svh;display:flex;flex-directio
 .act{min-height:150svh;justify-content:center}.act.r{align-items:flex-end}
 .act div{width:min(100%,430px)}
 h1{font-weight:400;font-size:clamp(40px,5.9vw,98px);line-height:1;letter-spacing:-.05em;max-width:10.5em;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The first word of the headline rotates, letter by letter. Each word holds for 2.4 seconds. */
+.rot{display:grid;overflow:hidden;padding:.1em .06em .2em;margin:-.1em -.06em -.2em;-webkit-mask:linear-gradient(transparent,#000 .14em calc(100% - .13em),transparent);mask:linear-gradient(transparent,#000 .14em calc(100% - .13em),transparent)}
+.rot>span{grid-area:1/1;white-space:nowrap}
+.rot i{display:inline-block;font-style:normal;animation:turn 7.2s cubic-bezier(.2,.8,.2,1) infinite backwards;animation-delay:calc(var(--w)*2.4s + var(--l)*.028s - .75s)}
+@keyframes turn{0%{transform:translateY(60%);opacity:0}9%,33.3%{transform:none;opacity:1}39%,100%{transform:translateY(-60%);opacity:0}}
 .hero p span{white-space:nowrap}
 .hero p{text-wrap:balance;margin-top:26px;font-size:clamp(17px,1.4vw,21px);max-width:27em;text-shadow:0 0 18px #1a0d04b0}
 h2{font-weight:400;font-size:clamp(64px,10.5vw,176px);line-height:.92;letter-spacing:-.065em;margin-left:-.05em}
@@ -43,7 +49,7 @@ li:last-child{border-bottom:1px solid}li a{text-decoration:none}li a:hover{text-
 li span{font-size:clamp(15px,1.3vw,19px);letter-spacing:0;text-align:right}
 footer{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
 @media(max-width:700px){.act{justify-content:flex-end;padding-bottom:16svh;min-height:140svh}.act.r{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.rot i{animation:none}.rot>span+span{visibility:hidden}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -53,7 +59,7 @@ footer{margin-top:44px;display:flex;justify-content:space-between;gap:16px;flex-
   <a href="#companies">Companies</a>
 </header>
 <main>
-  <section class="hero" id="top"><h1>Building, iterating and scaling software companies.</h1><p>Behroz Capital is a distribution and <span>AI-first</span> tech company. We validate ideas through distribution before we build them.</p></section>
+  <section class="hero" id="top"><h1><span class="sr">Building, iterating and scaling software companies of the future.</span><span aria-hidden="true"><span class="rot"><span style="--w:0"><i style="--l:0">B</i><i style="--l:1">u</i><i style="--l:2">i</i><i style="--l:3">l</i><i style="--l:4">d</i><i style="--l:5">i</i><i style="--l:6">n</i><i style="--l:7">g</i></span><span style="--w:1"><i style="--l:0">I</i><i style="--l:1">t</i><i style="--l:2">e</i><i style="--l:3">r</i><i style="--l:4">a</i><i style="--l:5">t</i><i style="--l:6">i</i><i style="--l:7">n</i><i style="--l:8">g</i></span><span style="--w:2"><i style="--l:0">S</i><i style="--l:1">c</i><i style="--l:2">a</i><i style="--l:3">l</i><i style="--l:4">i</i><i style="--l:5">n</i><i style="--l:6">g</i></span></span>software companies<br>of the future.</span></h1><p>Behroz Capital is a distribution and <span>AI-first</span> tech company. We validate ideas through distribution before we build them.</p></section>
   <section class="act"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div></section>
   <section class="act r"><div><h2>Iterate</h2><p>We release, learn from what people do, and release again.</p></div></section>
   <section class="act"><div><h2>Scale</h2><p>We grow them through better product, wider distribution and strong teams.</p></div></section>
