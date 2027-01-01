@@ -1,6 +1,6 @@
 // A black hole. Every ray is bent step by step by gravity, so the ring, the halo and the warped stars are real lensing.
-import {boot,loop,pointer,clamp,still} from './gl.js?v=4';
-import {LIB,POST,jit,ease} from './space.js?v=4';
+import {boot,loop,pointer,clamp,mix,smooth,still} from './gl.js?v=5';
+import {LIB,POST,jit,ease} from './space.js?v=5';
 const G=boot(document.getElementById('c'));
 if(G){const{prog,tex,draw,bloom}=G;
 const scene=prog(LIB+`uniform sampler2D s;uniform vec2 res,off,jit;uniform vec3 ro;uniform float t,zoom,roll,keep;
@@ -23,9 +23,24 @@ void main(){vec2 q=((uv+jit/res)*2.-1.)*vec2(res.x/res.y,1.)-off;float cr=cos(ro
   p=n;}
  if(!in_&&T>.02)c+=T*stars(normalize(v),zoom*2.4/res.y);
  c=min(c,vec3(14));o=vec4(mix(c,texture(s,uv).rgb,keep),1);}`);
+// Phones: the camera flight. Each row is one stop on the way down the page, and the scroll position blends between them.
+//          x    y   height dist  roll  turn light shade
+const FLIGHT=[[.06, .30, .115,19,  -.30, 0,   .95, .72],  // top: as on desktop
+              [.02, .16, .62, 17,  -.16, .7,  .05, .3 ],  // headline passes over it: rises and dims
+              [0,   0,   1.22,15.5, .10, 1.9, .042,0  ],  // Build to Sell: seen from above, a ring around the words
+              [0,  -.48, .05, 19,   .22, 3.3, .95, 0  ],  // Companies: edge-on, below the list
+              [0,   .32, .17, 15,  -.34, 4.6, .95, 0  ]]; // end: close up, above the last line
+const phone=matchMedia('(max-aspect-ratio:9/10) and (prefers-reduced-motion:no-preference)'),$=q=>document.querySelector(q),hero=$('.hero'),how=$('.how'),comp=$('#companies h2'),top=e=>e.getBoundingClientRect().top+scrollY;
+let at=-1;
+const flight=dt=>{const H=hero.offsetHeight,stops=[0,H*.3,top(how)+how.offsetHeight/2-H*.5,top(comp)-H*.14,document.documentElement.scrollHeight-innerHeight];
+  let i=0;while(i<3&&scrollY>stops[i+1])i++;const to=i+clamp((scrollY-stops[i])/Math.max(1,stops[i+1]-stops[i])),was=at<0?to:at;
+  at=was+(to-was)*(1-Math.exp(-6*dt));const k=Math.min(3,at|0),f=smooth(at-k);
+  // The light comes back late on the way to Companies, once the words have cleared it.
+  return{pose:FLIGHT[k].map((v,j)=>mix(v,FLIGHT[k+1][j],j===6&&k===2?f**9:f)),speed:Math.abs(at-was)/Math.max(dt,.001)}};
 const post=prog(POST);let A,B,n=0;const P=pointer(),t0=performance.now();
-loop(G,(w,h)=>{A?.free();B?.free();A=tex(w,h);B=tex(w,h);n=0},(t,dt)=>{if(scrollY>innerHeight)return;
+loop(G,(w,h)=>{A?.free();B?.free();A=tex(w,h);B=tex(w,h);n=0},(t,dt)=>{const fly=phone.matches;if(!fly&&scrollY>innerHeight)return;
   P.step(dt,1.8);const w=A.w,h=A.h,asp=w/h,tall=asp<.9,e=still?1:ease((performance.now()-t0-100)/4200);
-  const az=.6+(P.sx-.5)*1.1+(still?0:Math.sin(t*.07)*.15),el=.115+(P.sy-.5)*.34+(1-e)*.55,D=19+(1-e)*16;
-  draw(scene,{s:B,res:[w,h],off:tall?[.06,.30]:[Math.min(.40*asp,.72),.16],jit:jit(n,still),ro:[Math.sin(az)*Math.cos(el)*D,Math.sin(el)*D,Math.cos(az)*Math.cos(el)*D],t:t+40,zoom:tall?.62:.44+.12*clamp((1.6-asp)/.6),roll:-.30,keep:n?.66:0},A);
-  [A,B]=[B,A];n++;draw(post,{s:B,b:bloom(B,.7,7),t,ex:.95*Math.min(1,e*1.3),bl:.085,sh:.72},null)});}
+  const {pose:[ox,oy,up,far,roll,turn,ex,sh],speed}=fly?flight(dt):{pose:[...(tall?[.06,.30]:[Math.min(.40*asp,.72),.16]),.115,19,-.30,0,.95,.72],speed:0};
+  const az=.6+turn+(P.sx-.5)*1.1+(still?0:Math.sin(t*.07)*.15),el=Math.min(1.45,up+(P.sy-.5)*(fly?.2:.34)+(1-e)*.55),D=far+(1-e)*16;
+  draw(scene,{s:B,res:[w,h],off:[ox,oy],jit:jit(n,still),ro:[Math.sin(az)*Math.cos(el)*D,Math.sin(el)*D,Math.cos(az)*Math.cos(el)*D],t:t+40,zoom:tall?.62:.44+.12*clamp((1.6-asp)/.6),roll,keep:n?.66*(1-clamp(speed*2.5)):0},A);
+  [A,B]=[B,A];n++;draw(post,{s:B,b:bloom(B,.7,7),t,ex:ex*Math.min(1,e*1.3),bl:.085,sh,full:fly?1:0},null)});}

@@ -41,6 +41,8 @@ li a{text-decoration:none}li a:hover{text-decoration:underline;text-decoration-t
 footer{margin-top:clamp(70px,11vh,120px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:#a3a3a3;font-size:16px}footer span span{display:inline-block}
 @media(max-width:900px){.how{grid-template-columns:1fr 1fr;row-gap:48px}}
 @media(max-width:560px){.how{grid-template-columns:1fr;row-gap:38px}.hero{padding-bottom:40px}}
+/* On phones the black hole stays behind the whole page and the camera flies around it as you scroll (see scene.js). */
+@media(max-aspect-ratio:9/10) and (prefers-reduced-motion:no-preference){canvas{position:fixed;inset:0 0 auto;height:100vh;height:100lvh}main{position:relative}.hero p,.how p,li span,footer{color:#d0d0d0}li,li:last-child{border-color:#fff3}.ask{margin-top:76vh;margin-top:76svh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot i{animation:none}.rot>span+span{visibility:hidden}}
 </style></head><body>
 <header class="hero"><canvas id="c" aria-hidden="true"></canvas>
@@ -48,6 +50,6 @@ footer{margin-top:clamp(70px,11vh,120px);display:flex;flex-wrap:wrap;gap:12px;ju
 <div><h1><span class="sr">Building, iterating and scaling software companies of the future.</span><span aria-hidden="true"><span class="rot"><span style="--w:0"><i style="--l:0">B</i><i style="--l:1">u</i><i style="--l:2">i</i><i style="--l:3">l</i><i style="--l:4">d</i><i style="--l:5">i</i><i style="--l:6">n</i><i style="--l:7">g</i></span><span style="--w:1"><i style="--l:0">I</i><i style="--l:1">t</i><i style="--l:2">e</i><i style="--l:3">r</i><i style="--l:4">a</i><i style="--l:5">t</i><i style="--l:6">i</i><i style="--l:7">n</i><i style="--l:8">g</i></span><span style="--w:2"><i style="--l:0">S</i><i style="--l:1">c</i><i style="--l:2">a</i><i style="--l:3">l</i><i style="--l:4">i</i><i style="--l:5">n</i><i style="--l:6">g</i></span></span>software companies<br>of the future.</span></h1><p>Behroz Capital builds and owns AI-first software companies.</p></div></header>
 <main><section class="how"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div><div><h2>Iterate</h2><p>We ship, learn from what people do, and ship again.</p></div><div><h2>Scale</h2><p>We grow them through better product, wider distribution and strong systems.</p></div><div><h2>Sell</h2><p>We sell when a new owner is the right next step for the company.</p></div></section>
 <section id="companies"><h2>Companies</h2><ul><li><a href="https://studley.ai">Studley AI Inc.</a><span>AI study tool</span></li><li>Stealth<span>Not announced yet</span></li></ul></section>
-<p class="ask">Have an idea or just getting started? <a href="mailto:emran@behrozcapital.com">Get in touch</a>.</p>
+<p class="ask">Always looking to work with ambitious people. <a href="mailto:emran@behrozcapital.com">Get in touch</a>.</p>
 <footer><span>© 2026 Behroz Capital Inc. <span>Founded by Emran Hassan.</span></span><a href="mailto:emran@behrozcapital.com">emran@behrozcapital.com</a></footer></main>
-<script type="module" src="/scene.js?v=4"></script></body></html>
+<script type="module" src="/scene.js?v=5"></script></body></html>

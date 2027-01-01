@@ -9,10 +9,10 @@ vec3 layer(vec3 d,float S,float cut,float px){vec3 i=floor(d*S),h=hash3(i);if(h.
  return exp(-q*q)*pow((h.x-cut)/(1.-cut),5.)*mix(vec3(.72,.83,1.),vec3(1.,.93,.84),h.y);}
 vec3 stars(vec3 d,float px){vec3 c=layer(d,34.,.93,px*1.0)*7.+layer(d,120.,.86,px*.72)*1.5;
  float b=exp(-pow(dot(d,normalize(vec3(.35,.8,-.3)))*3.2,2.));float n=fbm(d*3.+4.);c*=.6+1.3*b*n;c+=vec3(.55,.68,1.)*b*n*n*.022;return c;}`;
-export const POST=`uniform sampler2D s,b;uniform float t,ex,bl,sh,sw;
+export const POST=`uniform sampler2D s,b;uniform float t,ex,bl,sh,sw,full;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 void main(){vec3 c=(texture(s,uv).rgb+texture(b,uv).rgb*bl)*ex;c*=1.-sh*smoothstep(max(sw,.75),max(sw,.75)-.65,uv.x)*smoothstep(.62,.18,uv.y);
- c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c*=smoothstep(0.,.14,uv.y);c+=(h(gl_FragCoord.xy+fract(t)*61.)-.5)*.016;o=vec4(c,1);}`;
+ c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));c*=max(full,smoothstep(0.,.14,uv.y));c+=(h(gl_FragCoord.xy+fract(t)*61.)-.5)*.016;o=vec4(c,1);}`;
 const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=i/b|0}return r};
 export const jit=(n,still)=>still?[0,0]:[hal(n%16+1,2)-.5,hal(n%16+1,3)-.5];
 export const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),4);
