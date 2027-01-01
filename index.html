@@ -1,77 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Behroz Capital</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behroz Capital</title><meta name="theme-color" content="#000"><link rel="icon" href="/favicon.svg?v=2">
 <meta name="description" content="Behroz Capital builds and owns AI-first software companies.">
 <link rel="canonical" href="https://www.behrozcapital.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Behroz Capital">
 <meta property="og:description" content="Building, iterating and scaling software companies of the future.">
 <meta property="og:url" content="https://www.behrozcapital.com/">
-<meta property="og:image" content="https://www.behrozcapital.com/preview.jpg">
+<meta property="og:image" content="https://www.behrozcapital.com/preview.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05070d">
-<link rel="icon" href="/favicon.svg?v=2">
 <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Geist;src:url(/fonts/geist.woff2);font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;margin:0}
-html{background:#05070d;scroll-behavior:smooth}
-body{font:400 18px/1.5 Geist,Helvetica,sans-serif;color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;--g:max(5vw,20px)}
-canvas{position:fixed;inset:0;width:100%;height:100lvh;display:block}
-.nogl canvas{display:none}.nogl body{background:linear-gradient(#05070d,#1c2a4a 40%,#e08a5a 70%,#9cc3e6) fixed}
-a{color:inherit}a:focus-visible{outline:2px solid;outline-offset:6px;border-radius:2px}
-header{position:fixed;z-index:2;inset:0 0 auto;padding:26px var(--g);display:flex;justify-content:space-between;align-items:center}
-header a{text-decoration:none;font-weight:500;padding:8px 0}
-.brand{display:flex;gap:11px;align-items:center;font-size:19px;letter-spacing:-.02em}.brand svg{width:25px;height:25px;fill:currentColor}
-main{position:relative;z-index:1}
-section{min-height:100svh;padding:110px var(--g) 8svh;display:flex;flex-direction:column;justify-content:flex-end}
-.act{min-height:150svh;justify-content:center}.act.r{align-items:flex-end}
-.act div{width:min(100%,430px,35vw)}
-h1{font-weight:400;font-size:clamp(40px,5.9vw,98px);line-height:1;letter-spacing:-.05em;max-width:10.5em;text-wrap:balance}
+@font-face{font-family:Geist;src:url(/fonts/geist.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;background:#000;color-scheme:dark}
+body{--x:max(4.6vw,20px);background:#000;color:#fff;font:17px/1.5 Geist,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.hero{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:30px var(--x) 52px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+nav,.hero>div{position:relative}
+nav{display:flex;justify-content:space-between;align-items:center}nav a{text-decoration:none}nav a:first-child{display:flex;gap:12px;align-items:center;font-weight:500}nav svg{height:20px}
+h1{font-weight:500;font-size:clamp(36px,4.3vw,76px);line-height:1.04;letter-spacing:-.045em}
+.hero p{margin-top:22px;color:#b4b4b4;max-width:25em;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The first word of the headline rotates, letter by letter. Each word holds for 2.4 seconds. */
 .rot{display:grid;overflow:hidden;padding:.1em .06em .2em;margin:-.1em -.06em -.2em;-webkit-mask:linear-gradient(transparent,#000 .14em calc(100% - .13em),transparent);mask:linear-gradient(transparent,#000 .14em calc(100% - .13em),transparent)}
 .rot>span{grid-area:1/1;white-space:nowrap}
 .rot i{display:inline-block;font-style:normal;animation:turn 7.2s cubic-bezier(.2,.8,.2,1) infinite backwards;animation-delay:calc(var(--w)*2.4s + var(--l)*.028s - .75s)}
 @keyframes turn{0%{transform:translateY(60%);opacity:0}9%,33.3%{transform:none;opacity:1}39%,100%{transform:translateY(-60%);opacity:0}}
-.hero p span{white-space:nowrap}
-.hero p{text-wrap:balance;margin-top:26px;font-size:clamp(17px,1.4vw,21px);max-width:27em;text-shadow:0 0 18px #1a0d04b0}
-h2{font-weight:400;font-size:clamp(64px,10.5vw,176px);line-height:.92;letter-spacing:-.065em;margin-left:-.05em}
-.act p{text-wrap:pretty;text-shadow:0 0 18px #04101c90;margin-top:20px;font-size:clamp(18px,1.5vw,23px);line-height:1.4}
-.end{min-height:125svh}
-.end h2{font-size:clamp(40px,5.9vw,98px);letter-spacing:-.05em;margin-bottom:.5em}
-ul{list-style:none;padding:0}
-li{border-top:1px solid;padding:24px 0;display:flex;justify-content:space-between;gap:20px;align-items:baseline;font-size:clamp(24px,2.9vw,46px);letter-spacing:-.035em;line-height:1.1}
-li:last-child{border-bottom:1px solid}li a{text-decoration:none}li a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
-li span{font-size:clamp(15px,1.3vw,19px);letter-spacing:0;text-align:right}
-.ask{margin-top:40px;font-size:clamp(20px,1.9vw,30px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}.ask a{text-underline-offset:.15em}
-.by{display:inline-block}
-footer{margin-top:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px}
-@media(max-width:700px),(max-aspect-ratio:1/1){.act div{width:min(100%,430px)}.act{justify-content:flex-end;padding-bottom:16svh;min-height:140svh}.act.r{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){.rot i{animation:none}.rot>span+span{visibility:hidden}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<canvas id="c" aria-hidden="true"></canvas>
-<header>
-  <a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 4h29a20.5 20.5 0 0 1 0 41H18zM18 51h34a22.500 22.500 0 0 1 0 45H18z"/></svg>Behroz Capital</a>
-  <a href="#companies">Companies</a>
-</header>
-<main>
-  <section class="hero" id="top"><h1><span class="sr">Building, iterating and scaling software companies of the future.</span><span aria-hidden="true"><span class="rot"><span style="--w:0"><i style="--l:0">B</i><i style="--l:1">u</i><i style="--l:2">i</i><i style="--l:3">l</i><i style="--l:4">d</i><i style="--l:5">i</i><i style="--l:6">n</i><i style="--l:7">g</i></span><span style="--w:1"><i style="--l:0">I</i><i style="--l:1">t</i><i style="--l:2">e</i><i style="--l:3">r</i><i style="--l:4">a</i><i style="--l:5">t</i><i style="--l:6">i</i><i style="--l:7">n</i><i style="--l:8">g</i></span><span style="--w:2"><i style="--l:0">S</i><i style="--l:1">c</i><i style="--l:2">a</i><i style="--l:3">l</i><i style="--l:4">i</i><i style="--l:5">n</i><i style="--l:6">g</i></span></span>software companies<br>of the future.</span></h1><p>Behroz Capital builds and owns <span>AI-first</span> software companies.</p></section>
-  <section class="act"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div></section>
-  <section class="act r"><div><h2>Iterate</h2><p>We ship, learn from what people do, and ship again.</p></div></section>
-  <section class="act"><div><h2>Scale</h2><p>We grow them through better product, wider distribution and strong systems.</p></div></section>
-  <section class="act r"><div><h2>Sell</h2><p>We sell when a new owner is the right next step for the company.</p></div></section>
-  <section class="end" id="companies"><h2>Companies</h2>
-    <ul><li><a href="https://studley.ai">Studley AI Inc.</a><span>AI study tool</span></li><li>Stealth<span>Not announced yet</span></li></ul>
-    <p class="ask">Have an idea or just getting started? <a href="mailto:emran@behrozcapital.com">Get in touch</a>.</p>
-    <footer><span>© 2026 Behroz Capital Inc. <span class="by">Founded by Emran Hassan.</span></span><a href="mailto:emran@behrozcapital.com">emran@behrozcapital.com</a></footer>
-  </section>
-</main>
-<script type="module" src="/scene.js?v=3"></script>
-</body>
-</html>
+
+main{padding:clamp(90px,15vh,170px) var(--x) 36px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,3.4vw,60px)}
+h2{font-weight:500;font-size:clamp(24px,1.9vw,32px);letter-spacing:-.03em;line-height:1.2}
+.how p{color:#a3a3a3;margin-top:10px;text-wrap:pretty;max-width:22em}
+#companies{padding-top:clamp(110px,20vh,220px)}
+ul{list-style:none;padding:0;margin-top:26px}
+li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid #2b2b2b;padding:22px 0;font-size:clamp(24px,2.9vw,46px);letter-spacing:-.035em;line-height:1.15}li:last-child{border-bottom:1px solid #2b2b2b}
+li a{text-decoration:none}li a:hover{text-decoration:underline;text-decoration-thickness:2px}li span{font-size:17px;letter-spacing:0;color:#a3a3a3;text-align:right}
+.ask{margin-top:clamp(90px,15vh,160px);font-size:clamp(24px,1.9vw,32px);letter-spacing:-.03em;line-height:1.25;text-wrap:balance}
+footer{margin-top:clamp(70px,11vh,120px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:#a3a3a3;font-size:16px}footer span span{display:inline-block}
+@media(max-width:900px){.how{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media(max-width:560px){.how{grid-template-columns:1fr;row-gap:38px}.hero{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot i{animation:none}.rot>span+span{visibility:hidden}}
+</style></head><body>
+<header class="hero"><canvas id="c" aria-hidden="true"></canvas>
+<nav><a href="/"><svg viewBox="29 19 42 62" fill="#fff" aria-hidden="true"><path d="M30 20h22a14.250 14.250 0 0 1 0 28.500H30zM30 51.500h25a14.250 14.250 0 0 1 0 28.500H30z"/></svg>Behroz Capital</a><a href="#companies">Companies</a></nav>
+<div><h1><span class="sr">Building, iterating and scaling software companies of the future.</span><span aria-hidden="true"><span class="rot"><span style="--w:0"><i style="--l:0">B</i><i style="--l:1">u</i><i style="--l:2">i</i><i style="--l:3">l</i><i style="--l:4">d</i><i style="--l:5">i</i><i style="--l:6">n</i><i style="--l:7">g</i></span><span style="--w:1"><i style="--l:0">I</i><i style="--l:1">t</i><i style="--l:2">e</i><i style="--l:3">r</i><i style="--l:4">a</i><i style="--l:5">t</i><i style="--l:6">i</i><i style="--l:7">n</i><i style="--l:8">g</i></span><span style="--w:2"><i style="--l:0">S</i><i style="--l:1">c</i><i style="--l:2">a</i><i style="--l:3">l</i><i style="--l:4">i</i><i style="--l:5">n</i><i style="--l:6">g</i></span></span>software companies<br>of the future.</span></h1><p>Behroz Capital builds and owns AI-first software companies.</p></div></header>
+<main><section class="how"><div><h2>Build</h2><p>We start software companies and take them from an idea to a working product.</p></div><div><h2>Iterate</h2><p>We ship, learn from what people do, and ship again.</p></div><div><h2>Scale</h2><p>We grow them through better product, wider distribution and strong systems.</p></div><div><h2>Sell</h2><p>We sell when a new owner is the right next step for the company.</p></div></section>
+<section id="companies"><h2>Companies</h2><ul><li><a href="https://studley.ai">Studley AI Inc.</a><span>AI study tool</span></li><li>Stealth<span>Not announced yet</span></li></ul></section>
+<p class="ask">Have an idea or just getting started? <a href="mailto:emran@behrozcapital.com">Get in touch</a>.</p>
+<footer><span>© 2026 Behroz Capital Inc. <span>Founded by Emran Hassan.</span></span><a href="mailto:emran@behrozcapital.com">emran@behrozcapital.com</a></footer></main>
+<script type="module" src="/scene.js?v=4"></script></body></html>
